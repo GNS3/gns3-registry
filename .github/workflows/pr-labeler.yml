@@ -18,7 +18,7 @@ jobs:
             const allowedTypes = ['fix', 'feat', 'build', 'chore', 'ci', 'docs', 'style', 'refactor', 'perf', 'test', 'revert'];
             
             // Match: type(optional-scope)!: description
-            const match = title.match(/^([a-zA-Z]+)(?:\([^)]+\))?(!)?:\s.+/);
+            const match = title.match(/^([a-zA-Z]+)(?:\(([^)]+)\))?(!)?:\s.+/);
 
             if (!match || !allowedTypes.includes(match[1].toLowerCase())) {
               core.setFailed(
@@ -28,10 +28,12 @@ jobs:
             }
 
             const type = match[1].toLowerCase();
-            const isBreaking = Boolean(match[2]);
+            const scope = match[2]?.toLowerCase();
+            const isBreaking = Boolean(match[3]);
             const labelsToAdd = [];
 
             if (isBreaking) labelsToAdd.push('breaking-change');
+            if (scope === 'appliance') labelsToAdd.push('appliance');
 
             const typeMap = {
               feat: 'feature',
