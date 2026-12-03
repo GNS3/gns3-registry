@@ -8,25 +8,36 @@
     "documentation_url": "https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf",
     "product_name": "vEOS",
     "product_url": "https://eos.arista.com/",
-    "registry_version": 4,
+    "registry_version": 8,
     "status": "stable",
     "maintainer": "GNS3 Team",
     "maintainer_email": "developers@gns3.net",
     "usage": "The login is admin, with no password by default",
+    "default_username": "admin",
+    "default_password": "",
     "symbol": ":/symbols/multilayer_switch.svg",
-    "first_port_name": "Management1",
-    "port_name_format": "Ethernet{port1}",
-    "qemu": {
-        "adapter_type": "e1000",
-        "adapters": 13,
-        "ram": 2048,
-        "hda_disk_interface": "ide",
-        "hdb_disk_interface": "ide",
-        "arch": "x86_64",
-        "console_type": "telnet",
-        "kvm": "require",
-        "options": "-cpu host"
-    },
+    "netmiko_device_type": "cisco_ios_telnet",
+    "settings": [
+        {
+            "name": "default",
+            "default": true,
+            "template_type": "qemu",
+            "template_properties": {
+                "platform": "x86_64",
+                "first_port_name": "Management1",
+                "port_name_format": "Ethernet{port1}",
+                "adapter_type": "e1000",
+                "adapters": 13,
+                "ram": 2048,
+                "cpus": 4,
+                "hda_disk_interface": "ide",
+                "hdb_disk_interface": "ide",
+                "startup_media_profile": "arista-veos",
+                "console_type": "telnet",
+                "options": "-cpu host"
+            }
+        }
+    ],
     "images": [
         {
             "filename": "vEOS64-lab-4.35.3F.qcow2",
