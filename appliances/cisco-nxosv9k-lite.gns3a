@@ -13,7 +13,7 @@
     "availability": "service-contract",
     "maintainer": "GNS3 Team",
     "maintainer_email": "developers@gns3.net",
-    "netmiko_device_type": "unknown",
+    "netmiko_device_type": "cisco_nxos_telnet",
     "settings": [
         {
             "name": "default",
