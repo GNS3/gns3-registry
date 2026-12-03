@@ -15,7 +15,6 @@
     "usage": "Initial username is admin, password is admin as well.",
     "default_username": "admin",
     "default_password": "admin",
-    "netmiko_device_type": "unknown",
     "settings": [
         {
             "name": "default",

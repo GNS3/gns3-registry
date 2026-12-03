@@ -16,7 +16,7 @@
     "default_username": "admin",
     "default_password": "",
     "symbol": ":/symbols/multilayer_switch.svg",
-    "netmiko_device_type": "cisco_ios_telnet",
+    "netmiko_device_type": "arista_eos_telnet",
     "settings": [
         {
             "name": "default",

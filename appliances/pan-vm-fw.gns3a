@@ -16,7 +16,7 @@
     "symbol": "pan-vm-fw.svg",
     "default_username": "admin",
     "default_password": "admin",
-    "netmiko_device_type": "unknown",
+    "netmiko_device_type": "paloalto_panos_telnet",
     "settings": [
         {
             "name": "default",

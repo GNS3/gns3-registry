@@ -15,7 +15,7 @@
     "usage": "Initial username is root, no password.",
     "default_username": "root",
     "default_password": "",
-    "netmiko_device_type": "unknown",
+    "netmiko_device_type": "juniper_junos_telnet",
     "settings": [
         {
             "name": "default",
