@@ -705,7 +705,7 @@
         },
         "registry_version": {
             "enum": [
-                8
+                8, 9
             ],
             "title": "Version of the registry compatible with this appliance (version >=8 introduced breaking changes)"
         },
