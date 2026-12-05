@@ -95,13 +95,15 @@ def check_appliance(appliance):
         sys.exit(1)
     APPLIANCE_IDS.append(appliance_id)
 
+    appliance_name = appliance_json.get("name")
     if 'images' in appliance_json:
         for image in appliance_json['images']:
-            if image['filename'] in images:
+            # special case for Cisco Catalyst 8000V, which has two images with the same filename and md5sum
+            if image['filename'] in images and appliance_name != "Cisco Catalyst 8000V":
                 print('Duplicate image filename ' + image['filename'])
                 warnings += 1
             md5sum = image.get('checksum') or image.get('md5sum')
-            if md5sum in md5sums:
+            if md5sum in md5sums and appliance_name != "Cisco Catalyst 8000V":
                 print('Duplicate image md5sum ' + md5sum)
                 sys.exit(1)
             versions_found = False
