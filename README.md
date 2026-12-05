@@ -138,6 +138,7 @@ All template specific properties are defined in a `template_properties` field.
 * Add `name` and `default_name_format` fields to all template properties.
 * Add `console_resolution`, `extra_hosts` and `extra_volumes` to Docker template properties.
 * Allow `spice+agent` in `console_type` for Qemu template properties.
+* A new top-level `netmiko_device_type` was added to the appliance schema (only used in GNS3 v3.1.0 and later).
 * The `startup_media_profile` field was added to the Qemu template properties (only used in GNS3 v3.1.0 and later).
 
 **Full example**
@@ -253,7 +254,6 @@ Schema version 9 has the following additions:
 
 * `custom_adapters` and `extra_configs` were added to Docker template properties.
 * `docker_exec` was added to the list of valid console types for Docker template properties.
-* A new top-level `netmiko_device_type` was added to the appliance schema.
 
 The schema can be found in `schemas/appliance_v9.json`.
 
