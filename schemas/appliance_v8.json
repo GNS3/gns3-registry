@@ -59,8 +59,7 @@
                         "vnc",
                         "http",
                         "https",
-                        "none",
-                        "docker_exec"
+                        "none"
                     ],
                     "title": "Type of console"
                 },
@@ -84,80 +83,6 @@
                 "extra_volumes": {
                     "title": "Additional directories to make persistent",
                     "type": "array"
-                },
-                "custom_adapters": {
-                    "type": "array",
-                    "title": "Custom adapters",
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "adapter_number": {
-                                "title": "Adapter number",
-                                "type": "integer"
-                            },
-                            "port_name": {
-                                "title": "Custom port name",
-                                "type": "string",
-                                "minimum": 1
-                            },
-                            "adapter_type": {
-                                "title": "Custom adapter type",
-                                "type": "string",
-                                "enum": [
-                                    "e1000",
-                                    "i82550",
-                                    "i82551",
-                                    "i82557a",
-                                    "i82557b",
-                                    "i82557c",
-                                    "i82558a",
-                                    "i82558b",
-                                    "i82559a",
-                                    "i82559b",
-                                    "i82559c",
-                                    "i82559er",
-                                    "i82562",
-                                    "i82801",
-                                    "igb",
-                                    "ne2k_pci",
-                                    "pcnet",
-                                    "rtl8139",
-                                    "virtio",
-                                    "virtio-net-pci",
-                                    "vmxnet3"
-                                ]
-                            },
-                            "mac_address": {
-                                "title": "Custom MAC address",
-                                "type": "string",
-                                "minimum": 1,
-                                "pattern": "^([0-9a-fA-F]{2}[:]){5}([0-9a-fA-F]{2})$"
-                            }
-                        },
-                        "required": [
-                            "adapter_number"
-                        ]
-                    }
-                },
-                "extra_configs": {
-                    "type": "array",
-                    "title": "Configuration files injected into the container (bind-mounted read-only)",
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "target": {
-                                "title": "Absolute path inside the container where the file is mounted",
-                                "type": "string"
-                            },
-                            "content": {
-                                "title": "File content",
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "target"
-                        ]
-                    }
                 }
             },
             "required": [
@@ -514,6 +439,10 @@
                 "port_segment_size": {
                     "type": "integer",
                     "title": "Optional port segment size. A port segment is a block of port. For example Ethernet0/0 Ethernet0/1 is the module 0 with a port segment size of 2"
+                },
+                "startup_media_profile": {
+                    "type": "string",
+                    "title": "Optional startup media profile for the appliance"
                 },
                 "linked_clone": {
                     "type": "boolean",
