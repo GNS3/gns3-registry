@@ -48,7 +48,8 @@ GNS3 checks the schema version, if the schema of an appliance is not supported i
 | 5 |       2.1.0       | qemu/console_type: spice                                                                 |
 | 6 |       2.2.0       | qemu/custom_adapters<br>qemu/console_type: spice+agent<br>all/console_type: none         |
 | 7 |      2.2.36       | qemu/tpm                                                                                 |
-| 8 |      2.2.43       | See below                                                                                |
+| 8 |      2.2.43       | Major changes, please see below                                                                                |
+| 9 |       3.1.0       | Major changes, please see below                                                          |
 
 ### Schema version 8
 
@@ -137,6 +138,7 @@ All template specific properties are defined in a `template_properties` field.
 * Add `name` and `default_name_format` fields to all template properties.
 * Add `console_resolution`, `extra_hosts` and `extra_volumes` to Docker template properties.
 * Allow `spice+agent` in `console_type` for Qemu template properties.
+* The `startup_media_profile` field was added to the Qemu template properties (only used in GNS3 v3.1.0 and later).
 
 **Full example**
 
@@ -244,6 +246,16 @@ All template specific properties are defined in a `template_properties` field.
 ```
 
 The schema can be found in `schemas/appliance_v8.json` and the markdown documentation in `docs/appliance_v8.md`.
+
+### Schema version 9
+
+Schema version 9 has the following additions:
+
+* `custom_adapters` and `extra_configs` were added to Docker template properties.
+* `docker_exec` was added to the list of valid console types for Docker template properties.
+* A new top-level `netmiko_device_type` was added to the appliance schema.
+
+The schema can be found in `schemas/appliance_v9.json`.
 
 Adding a new symbol
 -------------------
