@@ -6,9 +6,20 @@ Docker image for Web Wireshark - provides browser-based packet capture viewing u
 
 ## Features
 
-- **xpra HTML5 client** - Browser-based VNC alternative with HTML5 frontend (version 6.4.3)
+- **xpra server** - Serves the Wireshark window to the browser over WebSocket
 - **Wireshark** - Network protocol analyzer for packet capture
 - **Non-root user** - Runs as gns3 user (UID 1000) for better security
+
+Note: the xpra HTML5 client is provided by the GNS3 web UI (gns3-web-ui), so
+this image does not bundle the client stack or `xpra-html5`.
+
+## Size Optimizations
+
+The image installs packages with `--no-install-recommends` and only server-side
+xpra components (`xpra-server`, `xpra-x11`, `xpra-codecs`), skipping the GTK3
+client stack and the audio/gstreamer stack. Docs, man pages and translations
+are excluded via dpkg `path-exclude`. This keeps the image at ~860MB instead
+of ~2GB. Codecs are kept explicitly for encoding performance.
 
 ## Build
 

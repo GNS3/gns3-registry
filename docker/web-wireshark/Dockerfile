@@ -10,26 +10,36 @@ ENV TZ=UTC
 ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8
 
+# Skip docs, man pages and translations at unpack time (saves ~100MB)
+RUN printf 'path-exclude /usr/share/doc/*\npath-exclude /usr/share/man/*\npath-exclude /usr/share/locale/*\n' > /etc/dpkg/dpkg.cfg.d/01-nodoc
+
+# Use Aliyun mirror for Debian repos (much faster downloads)
+RUN sed -i 's|deb.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources
+
 # Add xpra official repository
 COPY pin-xpra /etc/apt/preferences.d/
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
-    wget \
-    gnupg \
-    && wget -O "/usr/share/keyrings/xpra.asc" https://xpra.org/xpra.asc \
+    curl \
+    && curl -fsSL -o /usr/share/keyrings/xpra.asc https://xpra.org/xpra.asc \
     && echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/xpra.asc] https://xpra.org trixie main" > /etc/apt/sources.list.d/xpra.list \
     && apt-get update
 
-# Install xpra and dependencies
+# Install xpra server components and dependencies
 # Locking of xpra version is done in /etc/apt/preferences.d/pin-xpra
-RUN apt-get install -y \
+# Only server-side xpra packages are installed: the HTML5 client is provided
+# by the GNS3 web UI (gns3-web-ui), so the GTK3 client stack, the
+# audio/gstreamer stack and xpra-html5 are not needed.
+# Codecs are kept explicitly for encoding performance.
+RUN apt-get install -y --no-install-recommends \
     wireshark-common \
     wireshark \
-    xpra \
+    xpra-server \
     xpra-x11 \
+    xpra-codecs \
     xvfb \
-    curl \
     x11-utils \
+    xauth \
     && rm -rf /var/lib/apt/lists/*
 
 # Metadata
