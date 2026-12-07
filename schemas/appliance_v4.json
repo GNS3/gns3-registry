@@ -25,6 +25,11 @@
       "type": "string",
       "title": "Appliance name"
     },
+    "netmiko_device_type": {
+      "type": "string",
+      "title": "Device type for configuration export or console automation",
+      "pattern": "^[a-z0-9_]+$"
+    },
     "tags": {
       "type": "array",
       "title": "Tags for the appliance",
