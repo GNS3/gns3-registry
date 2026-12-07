@@ -13,8 +13,9 @@ ENV LC_ALL=C.UTF-8
 # Skip docs, man pages and translations at unpack time (saves ~100MB)
 RUN printf 'path-exclude /usr/share/doc/*\npath-exclude /usr/share/man/*\npath-exclude /usr/share/locale/*\n' > /etc/dpkg/dpkg.cfg.d/01-nodoc
 
-# Use Aliyun mirror for Debian repos (much faster downloads)
-RUN sed -i 's|deb.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources
+# Official Debian mirrors are fast outside mainland China. Users in mainland
+# China can uncomment the next line to use the Aliyun mirror instead.
+# RUN sed -i 's|deb.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources
 
 # Add xpra official repository
 COPY pin-xpra /etc/apt/preferences.d/
