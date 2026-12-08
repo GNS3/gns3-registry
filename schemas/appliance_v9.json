@@ -45,6 +45,14 @@
                     "type": "integer",
                     "title": "Number of ethernet adapters"
                 },
+                "memory": {
+                    "type": "integer",
+                    "title": "Maximum amount of memory the container can use in MB (0 = unlimited)"
+                },
+                "cpus": {
+                    "type": "number",
+                    "title": "Maximum amount of CPU resources the container can use (0 = unlimited)"
+                },
                 "start_command": {
                     "type": "string",
                     "title": "Command executed when the container start. Empty will use the default"
