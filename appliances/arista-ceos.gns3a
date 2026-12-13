@@ -14,7 +14,7 @@
     "maintainer": "GNS3 Team",
     "maintainer_email": "developers@gns3.net",
     "usage": "The official image must be imported on the GNS3 server first (it is not on Docker Hub). Create a (free) Arista account, download the cEOS-lab tarball from Support / Software Download, copy it to the server, then:\n\n```bash\ndocker import cEOS-lab-<version>.tar.xz ceos:<version>\n```\n\nNo `docker run` / `docker commit` preparation is needed: the environment, the `/sbin/init` command line and the `/mnt/flash` volume are all provided by the template.\n\n**Version requirement:** cEOS images older than EOS-4.32.0F need a cgroup v1 environment on the host, while most current Linux distributions default to cgroup v2. cgroup v1 is still supported but requires changing the host's boot parameters (e.g. `systemd.unified_cgroup_hierarchy=0`), so this appliance supports EOS-4.32.0F and above only. Tested with EOS-4.37.0F.\n\n**Other versions:** the appliance pins one tested image tag \u2014 just import the tarball you want and change the template's image field to `ceos:<version>`.\n\n**Usage notes:**\n\n- The console opens straight into the EOS Cli.\n- Interface mapping: `eth0` = Ma1 (management), `eth1`..`eth24` = Et1..Et24 (`INTFTYPE=eth`).\n- Committed configuration persists across stop/start (`/mnt/flash`).",
-    "netmiko_device_type": "arista_eos",
+    "netmiko_device_type": "gns3_arista_ceos_telnet",
     "symbol": ":/symbols/multilayer_switch.svg",
     "settings": [
         {

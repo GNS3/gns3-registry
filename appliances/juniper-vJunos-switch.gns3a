@@ -1,0 +1,48 @@
+{
+    "appliance_id": "74b71815-4756-44ab-8129-31d8174b2fa1",
+    "name": "vJunos-switch",
+    "category": "multilayer_switch",
+    "description": "Juniper vJunos-switch - virtual EX-series switch running Junos. Requires nested KVM (Intel VT-x); the image checks for the vmx CPU flag at boot and powers off without it.",
+    "vendor_name": "Juniper",
+    "vendor_url": "https://www.juniper.net",
+    "documentation_url": "https://www.juniper.net/documentation/product/us/en/vjunos-switch/",
+    "product_name": "vJunos Switch",
+    "registry_version": 6,
+    "status": "stable",
+    "availability": "free",
+    "maintainer": "YueGuobin",
+    "maintainer_email": "yueguobin@outlook.com",
+    "usage": "GNS3 SHOULD be a baremetal installation with Intel VT-x nested virtualization enabled (the image shuts itself down if the vmx CPU flag is missing). Using the GNS3 VM MIGHT result in unwanted issues. Default user is root. No password is needed. Expect 10-15 minutes to fully boot.",
+    "symbol": "juniper-vqfx.svg",
+    "first_port_name": "fxp0",
+    "port_name_format": "ge-0/0/{port0}",
+    "qemu": {
+        "adapter_type": "virtio-net-pci",
+        "adapters": 11,
+        "ram": 8192,
+        "cpus": 4,
+        "hda_disk_interface": "virtio",
+        "arch": "x86_64",
+        "console_type": "telnet",
+        "kvm": "require",
+        "options": "-serial mon:stdio -nographic -smbios type=1,product=VM-VMX,family=lab -cpu host",
+        "on_close": "power_off"
+    },
+    "images": [
+        {
+            "filename": "vJunos-switch-26.2R1.7.qcow2",
+            "version": "26.2R1.7",
+            "md5sum": "e07ff39ee1e12ce749bbb999d3224e86",
+            "filesize": 4645126144,
+            "download_url": "https://support.juniper.net/support/downloads/?p=vjunos-switch"
+        }
+    ],
+    "versions": [
+        {
+            "images": {
+                "hda_disk_image": "vJunos-switch-26.2R1.7.qcow2"
+            },
+            "name": "26.2R1.7"
+        }
+    ]
+}

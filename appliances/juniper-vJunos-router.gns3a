@@ -30,6 +30,13 @@
     },
     "images": [
         {
+            "filename": "vJunos-router-26.2R1.7.qcow2",
+            "version": "26.2R1.7",
+            "md5sum": "ddf9a7626870c16bb076be972cb6aa81",
+            "filesize": 4050714624,
+            "download_url": "https://support.juniper.net/support/downloads/?p=vjunos-router"
+        },
+        {
             "filename": "vJunos-router-24.2R1-S2.qcow2",
             "version": "24.2R1-S2",
             "md5sum": "dd906b4d19463e22f3e1a297ff1a7464",
@@ -53,6 +60,12 @@
 
     ],
     "versions": [
+        {
+            "images": {
+                "hda_disk_image": "vJunos-router-26.2R1.7.qcow2"
+            },
+            "name": "26.2R1.7"
+        },
         {
             "images": {
                 "hda_disk_image": "vJunos-router-24.2R1-S2.qcow2"
