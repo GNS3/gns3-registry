@@ -18,7 +18,7 @@
     "first_port_name": "eth0 (Mgmt)",
     "port_name_format": "eth{port1}",
     "qemu": {
-        "adapter_type": "vmxnet3",
+        "adapter_type": "virtio-net-pci",
         "adapters": 10,
         "ram": 8192,
         "cpus": 4,
