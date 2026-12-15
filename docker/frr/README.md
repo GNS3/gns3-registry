@@ -6,10 +6,10 @@ GNS3 console straight into `vtysh`.
 
 ## What's inside
 
-- Base: `debian:trixie-slim` (Debian 13, current stable) + FRR from Debian main
-  (`frr` 10.3). A domestic apt mirror is available opt-in via `APT_MIRROR` (see Build);
-  the Dockerfile also documents how to switch to upstream `frr-stable` (latest 10.x)
-  via `deb.frrouting.org`.
+- Base: `debian:trixie-slim` (Debian 13, current stable) + FRR **10.7** from the
+  official FRRouting repository (`deb.frrouting.org`, component `frr-stable`;
+  Debian main only ships `frr` 10.3). Pin a different component with
+  `--build-arg FRR_COMPONENT=frr-testing` if you want to track pre-releases.
 - Daemons: **all protocol daemons start by default** (the `FRR_PROFILE`
   fallback is `full`, matching containerlab's frr kind default). Narrow the set
   via the GNS3 environment variable (`full|standard|lite`) or from the console:
@@ -33,9 +33,10 @@ references `gns3/frr:latest`.
 
 ### Domestic (China) mirror — optional
 
-Pass `APT_MIRROR` to fetch every apt package (including `frr`) from a China mirror
+Pass `APT_MIRROR` to fetch the Debian apt packages from a China mirror
 instead of the official Debian sources. Any host that serves both `/debian` and
-`/debian-security` works:
+`/debian-security` works. Note that `frr` itself always comes from
+`deb.frrouting.org`, which has no domestic mirror:
 
 ```bash
 # Tsinghua (tuna)

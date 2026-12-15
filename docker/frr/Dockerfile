@@ -1,7 +1,8 @@
 # GNS3 Docker image for FRRouting (FRR)
 #
-# Runs the FRR routing stack (zebra + bgpd + ospfd + ospf6d by default) supervised
-# by watchfrr, and exposes vtysh on the GNS3 telnet console. Designed to run as a
+# Runs the FRR routing stack (all protocol daemons by default; FRR_PROFILE
+# narrows the set) supervised by watchfrr, and exposes vtysh on the GNS3 telnet
+# console. Designed to run as a
 # GNS3 Docker router node: the start script (/usr/lib/frr/docker-start) brings the
 # daemons up and then hands the console to a login shell whose .profile launches
 # vtysh, so the operator lands directly in the routing CLI.
@@ -23,15 +24,20 @@ RUN if [ -n "$APT_MIRROR" ]; then \
             /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list 2>/dev/null || true; \
     fi
 
-# FRR ships in Debian main (trixie = frr 10.3), so every package — including
-# frr itself — is fetched from the mirror above, with no foreign-repo dependency.
-# To track upstream frr-stable (latest 10.x) instead, uncomment this block:
-#
-#   RUN apt-get update && apt-get install -y --no-install-recommends gnupg2 lsb-release curl ca-certificates \
-#    && curl -fsSL https://deb.frrouting.org/frr/keys.asc | gpg --dearmor -o /usr/share/keyrings/frrouting.gpg \
-#    && echo "deb [signed-by=/usr/share/keyrings/frrouting.gpg] https://deb.frrouting.org/frr $(lsb_release -s -c) frr-stable" \
-#        > /etc/apt/sources.list.d/frr.list
+# FRR packages come from the official FRRouting repository (component
+# `frr-stable`, tracks the latest 10.x — 10.7 for trixie at the time of
+# writing), because Debian main only ships frr 10.3. Its version numbers are
+# higher than Debian's, so apt pulls frr/frr-pythontools from this repo with
+# no pinning needed; every other package still comes from the (optionally
+# mirrored) Debian sources above.
+ARG FRR_COMPONENT="frr-stable"
 RUN apt-get update \
+    && apt-get install -y --no-install-recommends gnupg2 curl ca-certificates \
+    && curl -fsSL https://deb.frrouting.org/frr/keys.asc \
+        | gpg --dearmor -o /usr/share/keyrings/frrouting.gpg \
+    && echo "deb [signed-by=/usr/share/keyrings/frrouting.gpg] https://deb.frrouting.org/frr $(. /etc/os-release && echo "$VERSION_CODENAME") ${FRR_COMPONENT}" \
+        > /etc/apt/sources.list.d/frr.list \
+    && apt-get update \
     && apt-get install -y --no-install-recommends \
         curl ca-certificates procps iproute2 net-tools iputils-ping less tini \
         frr frr-pythontools \
