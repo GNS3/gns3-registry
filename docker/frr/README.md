@@ -6,12 +6,16 @@ GNS3 console straight into `vtysh`.
 
 ## What's inside
 
-- Base: `debian:trixie-slim` (Debian 13, current stable) + FRR from Debian main
-  (`frr` 10.3). A domestic apt mirror is available opt-in via `APT_MIRROR` (see Build);
-  the Dockerfile also documents how to switch to upstream `frr-stable` (latest 10.x)
-  via `deb.frrouting.org`.
-- Daemons enabled by default: **zebra, bgpd, ospfd, ospf6d** (edit
-  `/etc/frr/daemons` to enable more, e.g. `ripd`, `isisd`, `pimd`, `bfdd`).
+- Base: `debian:trixie-slim` (Debian 13, current stable) + FRR **10.7** from the
+  official FRRouting repository (`deb.frrouting.org`, component `frr-stable`;
+  Debian main only ships `frr` 10.3). Pin a different component with
+  `--build-arg FRR_COMPONENT=frr-testing` if you want to track pre-releases.
+- Daemons: **all protocol daemons start by default** (the `FRR_PROFILE`
+  fallback is `full`, matching containerlab's frr kind default). Narrow the set
+  via the GNS3 environment variable (`full|standard|lite`) or from the console:
+  edit `/etc/frr/daemons` and run `/usr/lib/frr/frrinit.sh restart`. The
+  `FRRDockerLite` appliance sets `FRR_PROFILE=lite` (ospfd + ospf6d only) for
+  the smallest footprint.
 - Integrated vtysh config (`service integrated-vtysh-config`).
 - `/usr/lib/frr/docker-start` — GNS3-tailored start: enables forwarding, starts
   the daemons under `watchfrr`, then hands the console to a login shell whose
@@ -29,9 +33,10 @@ references `gns3/frr:latest`.
 
 ### Domestic (China) mirror — optional
 
-Pass `APT_MIRROR` to fetch every apt package (including `frr`) from a China mirror
+Pass `APT_MIRROR` to fetch the Debian apt packages from a China mirror
 instead of the official Debian sources. Any host that serves both `/debian` and
-`/debian-security` works:
+`/debian-security` works. Note that `frr` itself always comes from
+`deb.frrouting.org`, which has no domestic mirror:
 
 ```bash
 # Tsinghua (tuna)
@@ -58,10 +63,12 @@ You land in `vtysh`. Type `exit` for a shell, `vtysh` to return.
   so the start script runs the daemons in the background (under `watchfrr`) and
   keeps an interactive login shell in the foreground. Exiting the shell stops the
   node, just like other GNS3 Docker appliances.
-- **Config persistence.** `/etc/frr` is kept across `stop`/`start` (the container
-  is reused). It is reset only on node `reset`/`delete` (container recreation),
-  because v4 appliances do not support `extra_volumes`. Save running configs with
-  `write memory` from `vtysh`; they survive restarts within the node's lifetime.
+- **Config persistence.** The appliances declare `/etc/frr` as an
+  `extra_volumes` entry, so GNS3 backs it with a directory under the project's
+  files (seeded from the image's defaults on first start, then never touched
+  by GNS3 again). Configs survive `stop`/`start` as well as node
+  `delete`/re-creation within the same project, and are directly visible on
+  the GNS3 server host. Save running configs with `write memory` from `vtysh`.
 - **Bridge forwarding on the host.** Direct Docker↔Docker links in GNS3 are
   bridged in userspace by uBridge and do **not** traverse host netfilter, so
   they are unaffected by `bridge-nf-call`. The classic `bridge-nf-call`/FORWARD
