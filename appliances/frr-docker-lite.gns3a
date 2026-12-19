@@ -2,7 +2,6 @@
     "appliance_id": "7c3303b4-ad66-4cd4-8677-05c26f370c0d",
     "name": "FRRDockerLite",
     "category": "router",
-    "symbol": "router",
     "description": "FRRouting (FRR) is an IP routing protocol suite for Linux and Unix platforms which includes protocol daemons for BGP, IS-IS, LDP, OSPF, PIM, and RIP.\n\nThis is the minimal Docker variant: it runs only zebra with OSPFv2 and OSPFv3 (ospfd + ospf6d), for the lowest memory footprint when you just need OSPF.",
     "vendor_name": "FRRouting Project",
     "vendor_url": "https://frrouting.org",

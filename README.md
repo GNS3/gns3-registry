@@ -36,6 +36,17 @@ After that you can send us a pull request on Github
 In schemas/appliance.json you have a JSON with a schema for controlling
 the file and can be used as documentation for each field.
 
+GNS3 built-in symbols can be used in appliance files. A built-in symbol path
+without a full theme-specific path is resolved to the symbol's default
+in the theme configured for the controller. For example, with the
+`affinity-square-blue` theme, `:/symbols/router.svg` resolves to
+`:/symbols/affinity/square/blue/router.svg`. If no symbol is configured for
+an appliance, its category is used to choose a default symbol.
+
+Custom symbols can be used instead by adding them to this repository's
+`symbols` directory and referencing the symbol by name in the appliance
+file, for example `firefox.svg`.
+
 ### Versioning
 
 GNS3 checks the schema version, if the schema of an appliance is not supported it shows the error "Please update GNS3 in order to install this appliance".

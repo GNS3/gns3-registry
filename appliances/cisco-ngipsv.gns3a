@@ -14,7 +14,7 @@
     "maintainer": "Community",
     "maintainer_email": "",
     "usage": "Default username/password: admin/Admin123.",
-    "symbol": ":/symbols/ids.svg",
+    "symbol": ":/symbols/inspect.svg",
     "first_port_name": "eth0 (Mgmt)",
     "port_name_format": "eth{port1}",
     "qemu": {
