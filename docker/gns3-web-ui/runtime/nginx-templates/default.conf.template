@@ -9,6 +9,13 @@ server {
     ssl_certificate     /etc/nginx/certs/server.crt;
     ssl_certificate_key /etc/nginx/certs/server.key;
 
+    # Image uploads go through the same-origin /v3/ proxy below and regularly
+    # exceed nginx's 1m default request body limit (ISO/qcow2 disk images are
+    # tens of MB to several GB), which otherwise fails with 413 before the
+    # request ever reaches the controller. 0 = unlimited; this appliance is a
+    # development/testing shell and relies on the controller for authz.
+    client_max_body_size 0;
+
     # Serves the Web UI build deployed into the persistent /srv/ui volume
     # (deploying = replacing the volume contents)
     root /srv/ui;
