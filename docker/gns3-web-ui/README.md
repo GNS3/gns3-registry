@@ -159,6 +159,13 @@ from the template, so direct edits there are lost on restart. The same
 first-boot-only seeding caveat applies: updating the image does not update an
 already-populated config volume.
 
+The shipped template sets `client_max_body_size 0` (uploads are proxied to
+the controller and regularly exceed nginx's 1m default). On a node created
+from an older image, mirror the change in its persisted
+`/etc/nginx/templates/default.conf.template` (node file manager or server
+file API), then restart the node — regenerating the conf from the template
+persists across restarts.
+
 ## Version information
 
 The web-ui build script writes `VERSION.txt` (for example

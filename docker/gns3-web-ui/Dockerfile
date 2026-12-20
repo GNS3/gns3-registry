@@ -19,8 +19,15 @@ LABEL description="GNS3 Web UI for development and testing: runtime shell servin
 # (docker run -e, compose, or the appliance node environment).
 ENV CONTROLLER_URL=http://host.docker.internal:3080
 
-# openssl CLI for self-signed certificate generation
-RUN apk add --no-cache openssl
+# openssl CLI for self-signed certificate generation.
+# APK_MIRROR optionally replaces the Alpine CDN host (dl-cdn.alpinelinux.org)
+# in the apk repositories, e.g.: --build-arg APK_MIRROR=mirrors.aliyun.com
+# On hosts where build containers have no working DNS (the daemon falls back
+# to 8.8.8.8 when the host resolver runs on loopback), build with
+# --network=host so the RUN steps share the host resolver and network.
+ARG APK_MIRROR=""
+RUN if [ -n "$APK_MIRROR" ]; then sed -i "s|dl-cdn.alpinelinux.org|$APK_MIRROR|g" /etc/apk/repositories; fi \
+    && apk add --no-cache openssl
 
 COPY runtime/nginx-templates/ /etc/nginx/templates/
 COPY runtime/entrypoint.d/ /docker-entrypoint.d/
