@@ -71,7 +71,7 @@ case "$(export_fstype "$NFS_EXPORT_PATH")" in
     *)
         log "ERROR: $NFS_EXPORT_PATH is on \"$(export_fstype "$NFS_EXPORT_PATH")\", which the kernel nfsd cannot export."
         log "Bind a host directory onto it in the node settings, e.g. an extra_volumes entry of:"
-        log "  /home/user/data:$NFS_EXPORT_PATH"
+        log "  /home/user/data:$NFS_EXPORT_PATH:rw"
         log "(requires allow_host_binds on the GNS3 server)"
         exit 1
         ;;
@@ -160,11 +160,12 @@ log "mount from a client with:"
 log "  NFSv3: mount -t nfs -o vers=3 <container-ip>:$NFS_EXPORT_PATH /mnt"
 log "  NFSv4: mount -t nfs4 <container-ip>:/ /mnt   (/export is the v4 root)"
 
-# 6. Stay in the foreground: mountd logs (mount/unmount requests) go to console.
-if [ "$NFS_V3" = yes ]; then
-    wait "$MOUNTD_PID"
-else
-    while :; do
-        sleep 3600
-    done
-fi
+# 6. Stay in the foreground and give the GNS3 console an interactive shell.
+#    The console is attached to this process' TTY: mountd logs (mount/unmount
+#    requests) stream here, and the shell below provides a prompt after
+#    pressing RETURN in the console ("Press RETURN to get started").
+#    Exiting the shell does NOT stop the container - use the GNS3 stop
+#    action, which shuts NFS down through the trap above.
+while :; do
+    sh
+done
