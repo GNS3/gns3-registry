@@ -1,8 +1,12 @@
+# Optional closer apk mirror, e.g.
+#   docker build --build-arg APK_MIRROR=mirrors.tuna.tsinghua.edu.cn ...
 FROM alpine:3.22
 
 LABEL maintainer="developers@gns3.net"
 
-RUN apk add --no-cache \
+ARG APK_MIRROR=dl-cdn.alpinelinux.org
+RUN sed -i "s|dl-cdn.alpinelinux.org|$APK_MIRROR|g" /etc/apk/repositories \
+    && apk add --no-cache \
     openssh \
     mtr \
     nmap \
