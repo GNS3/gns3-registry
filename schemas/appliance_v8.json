@@ -45,10 +45,6 @@
                     "type": "integer",
                     "title": "Number of ethernet adapters"
                 },
-                "privileged": {
-                    "type": "boolean",
-                    "title": "Run the container in privileged mode"
-                },
                 "start_command": {
                     "type": "string",
                     "title": "Command executed when the container start. Empty will use the default"

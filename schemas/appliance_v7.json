@@ -150,10 +150,6 @@
             "console_http_path": {
                 "description": "Path of the web interface",
                 "type": "string"
-            },
-            "privileged": {
-                "type": "boolean",
-                "title": "Run the container in privileged mode"
             }
         },
         "required": [
