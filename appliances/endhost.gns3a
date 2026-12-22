@@ -10,6 +10,7 @@
     "status": "experimental",
     "maintainer": "GNS3 Team",
     "maintainer_email": "developers@gns3.net",
+    "usage": "The telnet console lands directly in a root bash, no password prompt. The same shell is served over SSH (login root / gns3) once eth0 has an address.\n\nInterfaces come up unconfigured and manual addressing does not survive a restart: reapply it after every start (ip addr add / ip route add) or run udhcpc when the topology provides DHCP.\n\nEverything is meant to be poked at: ssh/scp/sftp with -L/-R/-D tunnels, telnet, nmap with the full NSE script library, ncat, nping, iperf and iperf3, mtr, dig/nsupdate, socat, rsync, curl/wget, links, vim/nano.\n\nThe /etc/ssh and /root/.ssh volumes keep the SSH host and client keys across restarts; /data is a persistent scratch workspace.",
     "docker": {
         "adapters": 1,
         "image": "gns3/endhost:latest"
