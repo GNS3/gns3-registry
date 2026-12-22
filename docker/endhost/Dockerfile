@@ -21,6 +21,7 @@ RUN sed -i "s|dl-cdn.alpinelinux.org|$APK_MIRROR|g" /etc/apk/repositories \
     curl \
     links \
     iputils \
+    busybox-extras \
     bind-tools \
     rsync \
     bash
