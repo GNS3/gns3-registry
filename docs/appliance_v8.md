@@ -31,6 +31,7 @@ JSON Schema missing a description, provide it using the `description` key in the
 | installation_instructions | `string` |  | string |  |  |  |  |
 | usage | `string` |  | string |  |  |  |  |
 | netmiko_device_type | `string` |  | [`^[a-z0-9_]+$`](https://regex101.com/?regex=%5E%5Ba-z0-9_%5D%2B%24) |  |  |  |  |
+| config_platform | `string` |  | [`^[a-z0-9_]+$`](https://regex101.com/?regex=%5E%5Ba-z0-9_%5D%2B%24) |  |  |  |  |
 | default_username | `string` |  | string |  |  |  |  |
 | default_password | `string` |  | string |  |  |  |  |
 | symbol | `string` |  | string |  |  |  |  |

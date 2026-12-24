@@ -673,6 +673,11 @@
             "title": "Device type for Netmiko-based automation tools (e.g. cisco_xr, nokia_srl)",
             "pattern": "^[a-z0-9_]+$"
         },
+        "config_platform": {
+            "type": "string",
+            "title": "Platform for configuration management (e.g. cisco_ios, mikrotik_chr)",
+            "pattern": "^[a-z0-9_]+$"
+        },
         "default_username": {
             "type": "string",
             "title": "Default username for the appliance"
