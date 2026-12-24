@@ -75,25 +75,18 @@
             "download_url": "https://my.visualstudio.com/Downloads?q=Windows%20Server%202022"
         },
         {
+            "filename": "26100.32230.260111-0550.lt_release_svc_refresh_SERVER_EVAL_x64FRE_en-us.iso",
+            "version": "2025",
+            "md5sum": "13794bbbdb2557830a429d0a29b98e6c",
+            "filesize": 8152356864,
+            "download_url": "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025"
+        },
+        {
             "filename": "SERVER_EVAL_x64FRE_en-us.iso",
             "version": "2022",
             "md5sum": "e7908933449613edc97e1b11180429d1",
             "filesize": 5044094976,
-            "download_url": "https://www.microsoft.com/en-gb/evalcenter/evaluate-windows-server-2022"
-        },
-        {
-            "filename": "Win2k16_14393.0.161119-1705.RS1_REFRESH_SERVER_EVAL_X64FRE_EN-US.ISO",
-            "version": "2016",
-            "md5sum": "70721288bbcdfe3239d8f8c0fae55f1f",
-            "filesize": 6972221440,
-            "download_url": "https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2016"
-        },
-        {
-            "filename": "Win2k12_9600.16415.amd64fre.winblue_refresh.130928-2229_server_serverdatacentereval_en-us.vhd",
-            "version": "2012 R2",
-            "md5sum": "b0a988a2e1f401c99c7c18a00391c4cc",
-            "filesize": 8024756224,
-            "download_url": "https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2012-r2"
+            "download_url": "https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022"
         },
         {
             "filename": "empty100G.qcow2",
@@ -138,23 +131,17 @@
             }
         },
         {
+            "name": "2025",
+            "images": {
+                "hda_disk_image": "empty100G.qcow2",
+                "cdrom_image": "26100.32230.260111-0550.lt_release_svc_refresh_SERVER_EVAL_x64FRE_en-us.iso"
+            }
+        },
+        {
             "name": "2022",
             "images": {
                 "hda_disk_image": "empty100G.qcow2",
                 "cdrom_image": "SERVER_EVAL_x64FRE_en-us.iso"
-            }
-        },
-        {
-            "name": "2016",
-            "images": {
-                "hda_disk_image": "empty100G.qcow2",
-                "cdrom_image": "Win2k16_14393.0.161119-1705.RS1_REFRESH_SERVER_EVAL_X64FRE_EN-US.ISO"
-            }
-        },
-        {
-            "name": "2012 R2",
-            "images": {
-                "hda_disk_image": "Win2k12_9600.16415.amd64fre.winblue_refresh.130928-2229_server_serverdatacentereval_en-us.vhd"
             }
         }
     ]
