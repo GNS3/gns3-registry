@@ -1,0 +1,104 @@
+{
+    "appliance_id": "97c90b0d-58c4-4356-8444-914ffec63f70",
+    "name": "Open WNDR 2026",
+    "category": "router",
+    "description": "Wired Linux router for QEMU MIPS Malta with four LAN ports, one WAN port, DHCP, IPv4 NAT, a web panel and optional Tor proxies.",
+    "vendor_name": "Open WNDR",
+    "vendor_url": "https://github.com/Marcin-kowalczyk-polenergia/QEMU-OPEN-WNDR-2026-RENOVATION",
+    "product_name": "Open WNDR 2026",
+    "product_url": "https://github.com/Marcin-kowalczyk-polenergia/QEMU-OPEN-WNDR-2026-RENOVATION/releases/tag/v1.0.0",
+    "documentation_url": "https://github.com/Marcin-kowalczyk-polenergia/QEMU-OPEN-WNDR-2026-RENOVATION/tree/v1.0.0",
+    "registry_version": 8,
+    "status": "experimental",
+    "availability": "free",
+    "maintainer": "Marcin Kowalczyk",
+    "maintainer_email": "m.kowalczyk@ieee.org",
+    "usage": "Requires qemu-system-mipsel and GNS3 support for Malta PCI and MIPS ELF kernels. Extract the kernel (.elf), initramfs (.cpio.gz) and factory disk (.qcow2) from the images directory of OpenWNDR-2026-GNS3.zip. Keep the initramfs compressed. Connect WAN to an upstream DHCP network outside 192.168.1.0/24. Connect clients to LAN1 through LAN4. The LAN serves DHCP on 192.168.1.0/24. The web panel at http://192.168.1.1 uses HTTP. Change the shared factory password (admin / password) before sharing access. Tor is off by default. Only applications configured for a proxy use it. The serial console gives root access. Run nvram panel help for controls and poweroff for a clean shutdown. Copies use the same fixed MACs. Keep each copy on separate Ethernet segments.",
+    "settings": [
+        {
+            "name": "default",
+            "default": true,
+            "template_type": "qemu",
+            "template_properties": {
+                "platform": "mipsel",
+                "ram": 256,
+                "cpus": 1,
+                "adapters": 5,
+                "adapter_type": "e1000",
+                "first_port_name": "LAN1",
+                "port_name_format": "LAN{adapter}",
+                "custom_adapters": [
+                    {
+                        "adapter_number": 0,
+                        "port_name": "LAN1",
+                        "mac_address": "52:54:00:12:34:56",
+                        "adapter_type": "e1000"
+                    },
+                    {
+                        "adapter_number": 1,
+                        "port_name": "WAN",
+                        "mac_address": "52:54:00:12:34:57",
+                        "adapter_type": "e1000"
+                    },
+                    {
+                        "adapter_number": 2,
+                        "port_name": "LAN2",
+                        "mac_address": "52:54:00:12:34:58",
+                        "adapter_type": "e1000"
+                    },
+                    {
+                        "adapter_number": 3,
+                        "port_name": "LAN3",
+                        "mac_address": "52:54:00:12:34:59",
+                        "adapter_type": "e1000"
+                    },
+                    {
+                        "adapter_number": 4,
+                        "port_name": "LAN4",
+                        "mac_address": "52:54:00:12:34:5a",
+                        "adapter_type": "e1000"
+                    }
+                ],
+                "linked_clone": true,
+                "hda_disk_interface": "ide",
+                "boot_priority": "c",
+                "console_type": "telnet",
+                "options": "-M malta -cpu 24Kf -vga none -machine accel=tcg -global e1000.romfile=",
+                "kernel_command_line": "console=ttyS0 rdinit=/init panic=0 i8042.noaux initramfs_async=0"
+            }
+        }
+    ],
+    "images": [
+        {
+            "filename": "wndr-2026-v1.0.0-state.qcow2",
+            "version": "1.0.0",
+            "md5sum": "5df1bf6a75d1d1e70abadfd8b1991df2",
+            "filesize": 917504,
+            "download_url": "https://github.com/Marcin-kowalczyk-polenergia/QEMU-OPEN-WNDR-2026-RENOVATION/releases/tag/v1.0.0"
+        },
+        {
+            "filename": "wndr-2026-v1.0.0-vmlinux.elf",
+            "version": "1.0.0",
+            "md5sum": "9854affe0e5fc356e2bf48c9fc48f0b2",
+            "filesize": 13170152,
+            "download_url": "https://github.com/Marcin-kowalczyk-polenergia/QEMU-OPEN-WNDR-2026-RENOVATION/releases/tag/v1.0.0"
+        },
+        {
+            "filename": "wndr-2026-v1.0.0-router.cpio.gz",
+            "version": "1.0.0",
+            "md5sum": "3089354a8ae0ccdf8456b2610540afe3",
+            "filesize": 13585408,
+            "download_url": "https://github.com/Marcin-kowalczyk-polenergia/QEMU-OPEN-WNDR-2026-RENOVATION/releases/tag/v1.0.0"
+        }
+    ],
+    "versions": [
+        {
+            "name": "1.0.0",
+            "images": {
+                "hda_disk_image": "wndr-2026-v1.0.0-state.qcow2",
+                "kernel_image": "wndr-2026-v1.0.0-vmlinux.elf",
+                "initrd": "wndr-2026-v1.0.0-router.cpio.gz"
+            }
+        }
+    ]
+}
