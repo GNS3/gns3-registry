@@ -13,6 +13,7 @@
     "availability": "free",
     "maintainer": "Marcin Kowalczyk",
     "maintainer_email": "m.kowalczyk@ieee.org",
+    "installation_instructions": "If images are missing, click Download on any missing image and get OpenWNDR-2026-GNS3.zip once. Extract the ZIP and import only the .elf, .cpio.gz and .qcow2 files from images/. Keep the .cpio.gz file compressed. Skip the older .gns3a and launcher in the ZIP.",
     "usage": "Requires qemu-system-mipsel and GNS3 support for Malta PCI and MIPS ELF kernels. Extract the kernel (.elf), initramfs (.cpio.gz) and factory disk (.qcow2) from the images directory of OpenWNDR-2026-GNS3.zip. Keep the initramfs compressed. Connect WAN to an upstream DHCP network outside 192.168.1.0/24. Connect clients to LAN1 through LAN4. The LAN serves DHCP on 192.168.1.0/24. The web panel at http://192.168.1.1 uses HTTP. Change the shared factory password (admin / password) before sharing access. Tor is off by default. Only applications configured for a proxy use it. The serial console gives root access. Run nvram panel help for controls and poweroff for a clean shutdown. Copies use the same fixed MACs. Keep each copy on separate Ethernet segments.",
     "settings": [
         {
