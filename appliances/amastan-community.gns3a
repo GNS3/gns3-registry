@@ -1,0 +1,67 @@
+{
+    "appliance_id": "6eef32d6-a08d-40be-ac8e-84f26a9f5938",
+    "name": "Amastan Community",
+    "category": "firewall",
+    "description": "Amastan is a secure web gateway (web filter) that runs on your own server, so the logs stay with you. Staff browsers use it as their web proxy: each site is allowed, blocked, or opened in a sealed remote browser on the appliance, and on-box AI helps judge new or unclear sites. Downloads can be checked for known virus fingerprints. Day-to-day work happens in an operator console with live health and charts. The Community edition is free for up to 25 seats. It runs as one VM with two network ports: management and data.",
+    "vendor_name": "Amastan",
+    "vendor_url": "https://amastansolution.com/",
+    "documentation_url": "https://amastansolution.com/resources",
+    "product_name": "Amastan Community",
+    "product_url": "https://amastansolution.com/features",
+    "registry_version": 8,
+    "status": "experimental",
+    "availability": "free",
+    "maintainer": "Amastan",
+    "maintainer_email": "kabdi.kalboddine@gmail.com",
+    "installation_instructions": "One qcow2 disk of about 25 GB. Check it against the SHA-256 and the signature published with it on https://amastansolution.com/resources before you import it.",
+    "usage": "Needs KVM on the GNS3 server, 6 vCPU, 18 GB RAM and about 150 GB of free disk per node: once Setup encrypts the disk, the node's disk grows to its full size. The CPU must offer AVX and SSE4.2 (the template passes -cpu host).\n\nPorts: Ethernet0 'mgmt' is management (admin console). Ethernet1 'data' carries staff traffic (the web proxy on port 80). Setup asks for the address, gateway and DNS server of each port.\n\nFirst start: open the VNC console. Amastan Setup runs there: language, agreement, licence, network, name and time, accounts, certificates, then Storage, which encrypts the disk. Write down the disk recovery code Setup shows. Without a TPM the disk asks for a passphrase on the console at every boot; to avoid that, turn on TPM in the node's QEMU settings (the GNS3 server needs swtpm).\n\nAfter Setup: the admin console is at https://<management address>:8443. Point a test browser's proxy at <data address> port 80.",
+    "symbol": ":/symbols/classic/firewall.svg",
+    "settings": [
+        {
+            "default": true,
+            "template_type": "qemu",
+            "template_properties": {
+                "platform": "x86_64",
+                "adapter_type": "virtio-net-pci",
+                "adapters": 2,
+                "custom_adapters": [
+                    {
+                        "adapter_number": 0,
+                        "port_name": "mgmt"
+                    },
+                    {
+                        "adapter_number": 1,
+                        "port_name": "data"
+                    }
+                ],
+                "ram": 18432,
+                "cpus": 6,
+                "hda_disk_interface": "virtio",
+                "console_type": "vnc",
+                "boot_priority": "c",
+                "options": "-cpu host",
+                "uefi": true,
+                "on_close": "shutdown_signal"
+            }
+        }
+    ],
+    "images": [
+        {
+            "filename": "amastan-community-r1.1.0.qcow2",
+            "version": "1.1.0",
+            "checksum": "d77bfd1b06948ce854b45e8d06ecd0a9",
+            "checksum_type": "md5",
+            "filesize": 25177948160,
+            "download_url": "https://amastansolution.com/resources#res-vm",
+            "direct_download_url": "https://download.amastansolution.com/r1.1.0/amastan-community-r1.1.0.qcow2"
+        }
+    ],
+    "versions": [
+        {
+            "name": "1.1.0",
+            "images": {
+                "hda_disk_image": "amastan-community-r1.1.0.qcow2"
+            }
+        }
+    ]
+}
